@@ -1,4 +1,4 @@
-// Parabolic Arts shop page: lists Shopify products tagged with SITE_CONFIG.tag.
+// Parabolic Arts shop page. Was Shopify (closed 2026-11); with no shopify.js loaded it shows the commission message.
 // Routes (after /shop/):  #/  all,  #/c/<category>  one Product type,  #/p/<handle>  product page.
 (() => {
   const SITE = window.SITE_CONFIG || {};
@@ -7,7 +7,17 @@
   const main = document.getElementById("shopMain");
   const cats = document.getElementById("shopCats");
   const title = document.getElementById("shopTitle");
-  if (!main || !window.PA) return;
+  if (!main) return;
+  // No shop connected yet (Shopify closed 2026-11): show the commission message instead of "Loading…".
+  if (!window.PA || typeof Shopify === "undefined") {
+    if (cats) cats.innerHTML = "";
+    main.innerHTML = `<div class="shop-empty">
+        <p>New pieces are coming soon.</p>
+        <p>In the meantime, every piece can be made to commission.</p>
+        <p><a class="btn" href="contact.html">Get in Touch</a></p>
+      </div>`;
+    return;
+  }
 
   const slugify = t => String(t).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   let products = null;

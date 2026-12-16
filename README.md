@@ -1,7 +1,8 @@
 # Parabolic Arts
 
 parabolicarts.uk, rebuilt from the old Squarespace site as plain static pages for GitHub Pages.
-It's connected to the shared Shopify store: products tagged `parabolicarts` appear on the Shop page (`shop.html`).
+It has no shop connected yet: Shopify was closed in November 2026. The Shop page (`shop.html`) is hidden from the menu
+and shows a "coming soon / made to commission" message.
 
 ## Pages
 
@@ -15,7 +16,7 @@ You can open any of them by double-clicking, or preview the whole site with `npm
 | `geometric-archway.html`, `mandala-installation-for-the-reception.html`, `architectural-room-divider-installation.html`, `the-immersive-architecture-study.html`, `sacred-geometry-flower-garden.html` | Case studies |
 | `coming-soon.html` | Coming soon |
 | `wedding-decor-4.html`, `geometric-archway2.html` | Unlinked draft copies from Squarespace (hidden from Google) |
-| `shop.html` | Shopify products tagged `parabolicarts` |
+| `shop.html` | Shop: "coming soon" message for now (not in the menu) |
 
 - **Text:** edit it directly in the page's HTML file.
 - **Images:** they live in `assets/img/`.
@@ -24,8 +25,9 @@ You can open any of them by double-clicking, or preview the whole site with `npm
 
 ## Shop
 
-Tag a product `parabolicarts` in Shopify and make it available on the Headless sales channel.
-A **Shop** link then appears in the menu automatically. Product types become filters on the shop page.
+Shopify was closed in November 2026, so `shopify.js` and `cart.js` were removed and no page loads them. The Shop link
+stays hidden and `shop.html` shows the commission message (`assets/shop.js`). The Parabolic Arts shop (large pieces,
+£500 up) still needs building, most likely with Stripe like 1000 Errors.
 
 ## Forms
 
