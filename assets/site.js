@@ -114,6 +114,12 @@
       button.disabled = true;
       status.classList.remove("is-error");
       status.textContent = "Sending…";
+      // Inquiries (not sign-ups) also become a card in the To do app + a Telegram ping. If it fails the email still goes.
+      if (SITE.enquiryUrl && form.classList.contains("contact-form") && !data._honey) {
+        const { _subject, _template, _captcha, _honey, "First name": first, "Last name": last, ...rest } = data;
+        fetch(SITE.enquiryUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({ action: "enquiry", site: "parabolicarts", name: [first, last].filter(Boolean).join(" "), ...rest }) }).catch(() => {});
+      }
       try {
         const res = await fetch(endpoint, {
           method: "POST",

@@ -17,6 +17,10 @@ window.SITE_CONFIG = {
   // The first time someone submits, FormSubmit emails this address an activation link — click it once.
   contactEmail: "hello@parabolicarts.uk",
 
+  // Each contact form inquiry also becomes a card in the To do app + a Telegram ping (Plan sync, action 'enquiry').
+  // It can only add enquiry cards, so it's fine to be public. Leave "" to turn it off. (Not used for sign-ups.)
+  enquiryUrl: "https://script.google.com/macros/s/AKfycbwSk7qD1vqN3v5B93T3t7A3KAvbtX7aVWiafB6Gr_9iZci6diwaUpyzXEv3_bysRVkoNQ/exec",
+
   // Your own domain for GitHub Pages, e.g. "parabolicarts.uk" (then run npm run sync).
   customDomain: "parabolicarts.uk",
 
