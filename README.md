@@ -27,7 +27,7 @@ You can open any of them by double-clicking, or preview the whole site with `npm
 
 Shopify was closed in November 2026, so `shopify.js` and `cart.js` were removed and no page loads them. The Shop link
 stays hidden and `shop.html` shows the commission message (`assets/shop.js`). The Parabolic Arts shop (large pieces,
-£500 up) still needs building, most likely with Stripe like 1000 Errors.
+£500 up) still needs building, most likely with Stripe.
 
 ## Forms
 
